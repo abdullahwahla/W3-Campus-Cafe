@@ -1,12 +1,13 @@
 import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import MenuCard from '../../components/MenuCard';
 
 const MENU = [
-  { id: '1', name: 'Chicken Burger', price: 250 },
-  { id: '2', name: 'Chicken Roll', price: 180 },
+  { id: '1', name: 'Chicken Burger', price: 250, details: 'Juicy chicken patty with cheese' },
+  { id: '2', name: 'Chicken Roll', price: 180, details: 'Paratha roll with mint chutney' },
   { id: '3', name: 'French Fries', price: 120 },
   { id: '4', name: 'Samosa', price: 50 },
-  { id: '5', name: 'Doodh Patti Tea', price: 70 },
+  { id: '5', name: 'Doodh Patti Tea', price: 70, details: 'Hot and fresh' },
 ];
 
 export default function Index() {
@@ -19,9 +20,7 @@ export default function Index() {
         data={MENU}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <Text style={styles.row}>
-            {item.name} - Rs. {item.price}
-          </Text>
+          <MenuCard name={item.name} price={item.price} details={item.details} />
         )}
         ListEmptyComponent={<Text style={styles.empty}>No items found</Text>}
       />
