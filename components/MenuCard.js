@@ -1,6 +1,6 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 
-export default function MenuCard({ name, price, details = 'No details yet' }) {
+export default function MenuCard({ name, price, details = 'No details yet', onPress }) {
   return (
     <Pressable onPress={onPress}>
       <View style={styles.card}>
